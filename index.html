@@ -28,9 +28,23 @@
       <div id="ilan-listesi" class="list"><p>İlanlar yükleniyor…</p></div>
       <noscript>İlanları görüntülemek için JavaScript’i etkinleştir.</noscript>
     </section>
-    <!-- application -->
+    <section id="basvuru" aria-labelledby="form-baslik" hidden>
+      <div class="section-head"><h2 id="form-baslik">Başvuru formu</h2></div>
+      <form id="basvuru-formu" class="panel">
+        <p id="secili-ilan" tabindex="-1"></p>
+        <p>Bu bir ders projesidir. Bilgiler bir işverene gönderilmez; örnek bilgiler kullan.</p>
+        <div class="form-grid">
+          <div class="field"><label for="ad">Ad soyad</label><input id="ad" name="name" required minlength="3" maxlength="100" autocomplete="name"></div>
+          <div class="field"><label for="eposta">E-posta</label><input id="eposta" name="email" type="email" required maxlength="150" autocomplete="email"></div>
+          <div class="field wide"><label for="not">Kısa başvuru notu</label><textarea id="not" name="note" rows="4" required minlength="10" maxlength="600"></textarea></div>
+        </div>
+        <p id="form-hata" class="validation" role="alert"></p>
+        <div class="button-row"><button type="submit" class="btn">Başvuruyu kaydet</button><button type="button" class="btn secondary" id="vazgec">Vazgeç</button></div>
+      </form>
+    </section>
     <section id="basvurular" aria-labelledby="basvuru-liste-baslik">
       <div class="section-head"><h2 id="basvuru-liste-baslik">Başvurularım</h2></div>
+      <p id="basvuru-durum" class="status" role="status"></p>
       <div id="basvuru-listesi" class="panel"><p>Henüz kayıtlı başvuru yok.</p></div>
     </section>
   </main>

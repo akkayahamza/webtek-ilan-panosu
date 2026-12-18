@@ -1,3 +1,4 @@
+import { setupApplication, openApplication } from "./basvuru.js";
 import { getJobs, jobCard, filterJobs } from "./ilanlar.js";
 
 const list = document.querySelector("#ilan-listesi");
@@ -7,6 +8,38 @@ const query = document.querySelector("#arama");
 const type = document.querySelector("#tur");
 const city = document.querySelector("#sehir");
 let jobs = [];
+let applications = [];
+const records = document.querySelector("#basvuru-listesi");
+const status = document.querySelector("#basvuru-durum");
+
+function renderApplications() {
+  if (!applications.length) {
+    records.textContent = "Henüz kayıtlı başvuru yok.";
+    return;
+  }
+  const ul = document.createElement("ul");
+  ul.className = "records";
+  for (const application of applications) {
+    const li = document.createElement("li");
+    const title = document.createElement("strong");
+    title.textContent = application.title;
+    const company = document.createElement("span");
+    company.textContent = application.company;
+    li.append(title, company);
+    ul.append(li);
+  }
+  records.replaceChildren(ul);
+}
+
+setupApplication(job => {
+  if (applications.some(item => item.jobId === job.id)) {
+    status.textContent = "Bu ilan zaten başvurularında kayıtlı.";
+    return;
+  }
+  applications.unshift({ jobId: job.id, title: job.title, company: job.company, date: new Date().toISOString() });
+  renderApplications();
+  status.textContent = "Başvuru listene eklendi.";
+});
 
 function fillFilter(select, key) {
   const values = [...new Set(jobs.map(job => job[key]))].sort((a, b) => a.localeCompare(b, "tr"));
@@ -23,7 +56,17 @@ function render() {
     list.replaceChildren(message);
     return;
   }
-  list.replaceChildren(...items.map(jobCard));
+  list.replaceChildren(...items.map(job => {
+    const card = jobCard(job);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "btn";
+    button.textContent = "Başvur";
+    button.setAttribute("aria-label", `${job.title} ilanına başvur`);
+    button.addEventListener("click", () => openApplication(job, button));
+    card.append(button);
+    return card;
+  }));
 }
 
 try {
