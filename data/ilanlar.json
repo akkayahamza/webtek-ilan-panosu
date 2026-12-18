@@ -1,0 +1,56 @@
+[
+  {
+    "id": "st-01",
+    "title": "Ön Yüz Geliştirme Stajyeri",
+    "company": "Kıyı Teknoloji",
+    "type": "Staj",
+    "city": "İstanbul",
+    "mode": "Hibrit",
+    "description": "Bir tasarımın erişilebilir ve duyarlı bileşenlere dönüşmesine destek ol."
+  },
+  {
+    "id": "st-02",
+    "title": "Veri Analizi Stajyeri",
+    "company": "Pusula Analitik",
+    "type": "Staj",
+    "city": "Sakarya",
+    "mode": "Ofis",
+    "description": "Raporlama ekibiyle örnek veri setlerini temizle ve görselleştir."
+  },
+  {
+    "id": "is-01",
+    "title": "Junior Test Uzmanı",
+    "company": "Ada Yazılım",
+    "type": "İş",
+    "city": "Ankara",
+    "mode": "Hibrit",
+    "description": "Web uygulamalarının test senaryolarını yaz ve bulguları dokümante et."
+  },
+  {
+    "id": "st-03",
+    "title": "Ürün Tasarımı Stajyeri",
+    "company": "Form Stüdyo",
+    "type": "Staj",
+    "city": "İzmir",
+    "mode": "Uzaktan",
+    "description": "Kullanıcı görüşmelerinden çıkan notları düşük detaylı prototiplere dönüştür."
+  },
+  {
+    "id": "is-02",
+    "title": "Junior Destek Uzmanı",
+    "company": "Mavi Sistemler",
+    "type": "İş",
+    "city": "Sakarya",
+    "mode": "Ofis",
+    "description": "Kullanıcı taleplerini incele ve çözüm adımlarını bilgi bankasına ekle."
+  },
+  {
+    "id": "is-03",
+    "title": "Junior Web Geliştirici",
+    "company": "Kare Dijital",
+    "type": "İş",
+    "city": "İstanbul",
+    "mode": "Uzaktan",
+    "description": "Küçük web özelliklerini geliştir, kod incelemelerine katıl."
+  }
+]
