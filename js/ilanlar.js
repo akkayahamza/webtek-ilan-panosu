@@ -20,3 +20,16 @@ export function jobCard(job) {
   }
   return card;
 }
+
+export function normalize(text) {
+  return text.toLocaleLowerCase("tr-TR").normalize("NFD")
+    .replace(/\p{M}/gu, "").replaceAll("ı", "i").trim();
+}
+
+export function searchJobs(jobs, query = "") {
+  const words = normalize(query).split(/\s+/).filter(Boolean);
+  return jobs.filter(job => {
+    const searchable = normalize([job.title, job.company, job.type, job.city, job.mode, job.description].join(" "));
+    return words.every(word => searchable.includes(word));
+  });
+}
