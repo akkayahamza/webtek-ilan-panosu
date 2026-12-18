@@ -1,3 +1,4 @@
+import { readApplications, writeApplications } from "./depo.js";
 import { setupApplication, openApplication } from "./basvuru.js";
 import { getJobs, jobCard, filterJobs } from "./ilanlar.js";
 
@@ -8,7 +9,7 @@ const query = document.querySelector("#arama");
 const type = document.querySelector("#tur");
 const city = document.querySelector("#sehir");
 let jobs = [];
-let applications = [];
+let applications = readApplications();
 const records = document.querySelector("#basvuru-listesi");
 const status = document.querySelector("#basvuru-durum");
 
@@ -25,7 +26,27 @@ function renderApplications() {
     title.textContent = application.title;
     const company = document.createElement("span");
     company.textContent = application.company;
-    li.append(title, company);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "btn secondary";
+    button.textContent = "Kaldır";
+    button.setAttribute("aria-label", `${application.title} başvurusunu kaldır`);
+    button.addEventListener("click", () => {
+      const next = applications.filter(item => item.jobId !== application.jobId);
+      try {
+        writeApplications(next);
+        applications = next;
+        renderApplications();
+        const target = records.querySelector("button") || document.querySelector(".masthead a:last-child");
+        target.focus();
+        status.textContent = "Başvuru listenden kaldırıldı.";
+      } catch {
+        status.textContent = "Tarayıcı depolamaya izin vermedi. Kayıt kaldırılamadı.";
+      }
+    });
+    const details = document.createElement("div");
+    details.append(title, company);
+    li.append(details, button);
     ul.append(li);
   }
   records.replaceChildren(ul);
@@ -33,13 +54,19 @@ function renderApplications() {
 
 setupApplication(job => {
   if (applications.some(item => item.jobId === job.id)) {
-    status.textContent = "Bu ilan zaten başvurularında kayıtlı.";
-    return;
+    return "Bu ilan zaten başvurularında kayıtlı.";
   }
-  applications.unshift({ jobId: job.id, title: job.title, company: job.company, date: new Date().toISOString() });
+  const next = [{ jobId: job.id, title: job.title, company: job.company, date: new Date().toISOString() }, ...applications];
+  try {
+    writeApplications(next);
+  } catch {
+    return "Tarayıcı depolamaya izin vermedi. Başvuru kaydedilemedi.";
+  }
+  applications = next;
   renderApplications();
   status.textContent = "Başvuru listene eklendi.";
 });
+renderApplications();
 
 function fillFilter(select, key) {
   const values = [...new Set(jobs.map(job => job[key]))].sort((a, b) => a.localeCompare(b, "tr"));
