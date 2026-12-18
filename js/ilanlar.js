@@ -33,3 +33,9 @@ export function searchJobs(jobs, query = "") {
     return words.every(word => searchable.includes(word));
   });
 }
+
+export function filterJobs(jobs, { query = "", type = "", city = "" } = {}) {
+  return searchJobs(jobs, query).filter(job =>
+    (!type || job.type === type) && (!city || job.city === city)
+  );
+}
